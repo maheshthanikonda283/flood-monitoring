@@ -34,6 +34,7 @@ from app.schemas.schemas import (
 )
 from app.sensors.simulator import generate_reading_for_station, set_station_override, simulate_all_stations
 from app.services.prediction_service import run_prediction_for_location
+from app.services.projection_service import generate_10_year_projections
 from app.services.weather_service import sync_location_weather
 from app.services.ws_manager import ws_manager
 
@@ -577,6 +578,15 @@ def historical_floods(state: Optional[str] = None, db: Session = Depends(get_db)
     if state:
         q = q.filter(HistoricalFloodEvent.state.ilike(f"%{state}%"))
     return q.all()
+
+
+@router.get("/projections/10-year")
+def get_10_year_projections(
+    scenario: str = Query(default="ssp2_45"),
+    location_id: Optional[int] = Query(default=None),
+    db: Session = Depends(get_db),
+):
+    return generate_10_year_projections(db, scenario=scenario, location_id=location_id)
 
 
 @router.get("/model/performance")

@@ -9,6 +9,7 @@ import LocationDetailPage from './pages/LocationDetailPage';
 import WeatherAnalyticsPage from './pages/WeatherAnalyticsPage';
 import RiverMonitoringPage from './pages/RiverMonitoringPage';
 import PredictionsPage from './pages/PredictionsPage';
+import ProjectionsPage from './pages/ProjectionsPage';
 import AlertsPage from './pages/AlertsPage';
 import HistoricalFloodsPage from './pages/HistoricalFloodsPage';
 import SensorSimulatorPage from './pages/SensorSimulatorPage';
@@ -41,6 +42,7 @@ export default function App() {
                 <Route path="/weather" element={<WeatherAnalyticsPage liveTick={liveTick} />} />
                 <Route path="/rivers" element={<RiverMonitoringPage liveTick={liveTick} />} />
                 <Route path="/predictions" element={<PredictionsPage liveTick={liveTick} />} />
+                <Route path="/projections" element={<ProjectionsPage />} />
                 <Route path="/alerts" element={<AlertsPage liveTick={liveTick} />} />
                 <Route path="/historical" element={<HistoricalFloodsPage />} />
                 <Route path="/simulator" element={<SensorSimulatorPage liveTick={liveTick} />} />

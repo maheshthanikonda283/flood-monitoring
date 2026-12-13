@@ -232,3 +232,20 @@ def test_scenario_7_and_8_risk_classification_alerts_and_websocket(db_session):
     with client.websocket_connect("/ws/live") as ws:
         msg = ws.receive_json()
         assert msg["event"] == "connected"
+
+
+def test_10_year_projections_2026_to_2036():
+    base = client.get("/api/projections/10-year?scenario=baseline")
+    mod = client.get("/api/projections/10-year?scenario=ssp2_45")
+    high = client.get("/api/projections/10-year?scenario=ssp5_85")
+    assert base.status_code == 200 and mod.status_code == 200 and high.status_code == 200
+
+    b_json, m_json, h_json = base.json(), mod.json(), high.json()
+    assert b_json["horizon"] == "2026-2036"
+    assert len(b_json["aggregate_yearly"]) == 11
+    assert b_json["aggregate_yearly"][0]["year"] == 2026
+    assert b_json["aggregate_yearly"][-1]["year"] == 2036
+    # Verify monotonic stress ordering by 2036
+    assert b_json["aggregate_yearly"][-1]["avg_flood_probability"] < m_json["aggregate_yearly"][-1]["avg_flood_probability"]
+    assert m_json["aggregate_yearly"][-1]["avg_flood_probability"] < h_json["aggregate_yearly"][-1]["avg_flood_probability"]
+

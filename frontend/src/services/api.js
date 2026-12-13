@@ -79,6 +79,8 @@ export const api = {
   getHistoricalFloods: (state = '') =>
     request(`/api/analytics/historical-floods${state ? `?state=${encodeURIComponent(state)}` : ''}`),
   getModelPerformance: () => request('/api/model/performance'),
+  get10YearProjections: (scenario = 'ssp2_45', locationId = '') =>
+    request(`/api/projections/10-year?scenario=${encodeURIComponent(scenario)}${locationId ? `&location_id=${locationId}` : ''}`),
   retrainModels: () => request('/api/model/retrain', { method: 'POST' }),
   getMapRiskZones: (params = '') => request(`/api/map/risk-zones${params}`),
   getAuditLogs: () => request('/api/admin/audit-logs'),

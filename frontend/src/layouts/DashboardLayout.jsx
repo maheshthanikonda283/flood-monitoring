@@ -17,6 +17,7 @@ import {
   Settings,
   ShieldAlert,
   Sun,
+  TrendingUp,
   Waves,
   X,
 } from 'lucide-react';
@@ -28,6 +29,7 @@ const NAV_ITEMS = [
   { path: '/weather', label: 'Weather Analytics', icon: CloudRain },
   { path: '/rivers', label: 'River Monitoring', icon: Waves },
   { path: '/predictions', label: 'AI Predictions', icon: Brain },
+  { path: '/projections', label: '10-Yr Outlook (2026-36)', icon: TrendingUp },
   { path: '/alerts', label: 'Alert Center', icon: AlertTriangle },
   { path: '/historical', label: 'Historical Floods', icon: History },
   { path: '/simulator', label: 'Sensor Simulator', icon: Cpu },
