@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 *.db
+*.db-journal
 *.sqlite3
 
 # Node & Frontend

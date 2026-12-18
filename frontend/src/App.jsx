@@ -21,7 +21,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [liveTick, setLiveTick] = useState(0);
 
-  const { connected } = useLiveSocket((msg) => {
+  const { connected, streamMode } = useLiveSocket((msg) => {
     if (msg?.event && msg.event !== 'connected') {
       setLiveTick((t) => t + 1);
     }
@@ -34,7 +34,7 @@ export default function App() {
         <Route
           path="*"
           element={
-            <DashboardLayout wsConnected={connected} darkMode={darkMode} setDarkMode={setDarkMode}>
+            <DashboardLayout wsConnected={connected} streamMode={streamMode} darkMode={darkMode} setDarkMode={setDarkMode}>
               <Routes>
                 <Route path="/" element={<DashboardPage liveTick={liveTick} />} />
                 <Route path="/map" element={<MapPage liveTick={liveTick} />} />

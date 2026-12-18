@@ -1,6 +1,11 @@
 # FloodGuard AI — Intelligent Flood Prediction & Early Warning System (India)
 
-FloodGuard AI is a full-stack real-time flood monitoring, hydrological ML prediction, and early warning web application built for Indian river basins.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmaheshthanikonda283%2Fflood-monitoring)
+
+- **GitHub Repository**: https://github.com/maheshthanikonda283/flood-monitoring
+- **Vercel Deployment**: Import `maheshthanikonda283/flood-monitoring` on Vercel (configured via root `vercel.json` with automatic real-time Open-Meteo streaming even without a separate backend, or connect `VITE_API_BASE_URL` / `VITE_WS_URL` to your FastAPI server).
+
+FloodGuard AI is a full-stack real-time flood monitoring, hydrological ML prediction, and early warning web application built for Indian river basins (including 2026–2036 10-year climate-scenario projections).
 
 ## Key Features
 - **Live Weather Integration**: Fetches real-time precipitation, forecasts (3h–24h), soil moisture, temperature, and humidity from **Open-Meteo** with retries, TTL caching, timestamp validation, and honest `UNAVAILABLE` fallback (never fabricates weather).

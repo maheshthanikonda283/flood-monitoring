@@ -38,7 +38,7 @@ const NAV_ITEMS = [
   { path: '/settings', label: 'System Settings', icon: Settings },
 ];
 
-export default function DashboardLayout({ children, wsConnected, darkMode, setDarkMode }) {
+export default function DashboardLayout({ children, wsConnected, streamMode, darkMode, setDarkMode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -126,7 +126,11 @@ export default function DashboardLayout({ children, wsConnected, darkMode, setDa
                   : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
               }`}>
                 <Activity className="w-3.5 h-3.5" />
-                {wsConnected ? 'WS Live Stream Active' : 'WS Reconnecting...'}
+                {streamMode === 'live-poll'
+                  ? 'Live Open-Meteo Stream (15s)'
+                  : wsConnected
+                  ? 'WS Live Stream Active'
+                  : 'WS Reconnecting...'}
               </span>
             </div>
           </div>
